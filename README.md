@@ -23,6 +23,8 @@ salary-calc-2027-deploy/  (GitHub 저장소 Test_1 → Cloudflare Workers "salar
 
 현재 `index.html`, `guide.html`, `about.html`, `privacy.html`, `contact.html`, `robots.txt`, `sitemap.xml`의 canonical·OG·JSON-LD·sitemap 주소는 Cloudflare Workers 배포 주소인 `https://salary2027.krcalc.workers.dev/`로 설정되어 있습니다. 다른 호스팅이나 커스텀 도메인으로 옮길 때는 이 파일들의 주소를 새 도메인으로 모두 바꾸세요.
 
+> **URL 형식 참고**: Cloudflare Workers 정적 자산은 `/guide.html`을 확장자 없는 `/guide`로 자동 리다이렉트(307)합니다. 그래서 새 페이지 4개의 canonical·og:url·JSON-LD·sitemap 주소는 최종 200 주소인 `/guide`, `/about`, `/privacy`, `/contact`로 적어 두었습니다. 페이지 간 링크(`guide.html`, `about.html` …)는 그대로 두어도 리다이렉트를 거쳐 열리고, GitHub Pages처럼 `.html`만 제공하는 호스팅으로 옮길 때 바로 동작합니다.
+
 ### Cloudflare Workers (현재 배포)
 1. GitHub 저장소 `Test_1`의 `main` 브랜치가 Cloudflare Workers & Pages의 Worker **`salary2027`**(계정 workers.dev 서브도메인 `krcalc.workers.dev`)에 Workers Builds로 연결되어 있습니다. 배포 명령 `npx wrangler deploy`(빌드 명령 없음, 루트 `.`, 정적 자산 전용)입니다.
 2. `main`에 푸시하면 자동으로 빌드·배포되어 `https://salary2027.krcalc.workers.dev/` 에 반영됩니다.
