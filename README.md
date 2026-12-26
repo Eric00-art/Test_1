@@ -3,10 +3,14 @@
 빌드 도구 없이 **`index.html` 한 파일**로 동작하는 정적 웹앱입니다. 모든 CSS/JS가 인라인이라 파일만 올리면 바로 서비스됩니다.
 
 ```
-salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 → Cloudflare Workers "salary2027" — https://salary2027.krcalc.workers.dev/)
-├── index.html      # 계산기 본체 (연봉·성과급·연봉별 한눈표·FAQ·요율 근거·광고/제휴 자리)
+salary-calc-2027-deploy/  (GitHub 저장소 Test_1 → Cloudflare Workers "salary2027" — https://salary2027.krcalc.workers.dev/)
+├── index.html      # 계산기 본체 (연봉·성과급·연봉별 한눈표·FAQ·요율 근거·가이드 안내·광고/제휴 자리)
+├── guide.html      # 2027 연봉·성과급·연말정산 실무 가이드
+├── about.html      # 사이트 소개 및 계산 기준(요율과 출처)
+├── privacy.html    # 개인정보처리방침
+├── contact.html    # 문의 및 오류 제보
 ├── robots.txt
-├── sitemap.xml
+├── sitemap.xml     # 위 5개 페이지 URL 등록
 ├── .nojekyll       # GitHub Pages Jekyll 처리 비활성화
 └── README.md
 ```
@@ -17,10 +21,10 @@ salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 → Cloudflare Workers "sal
 
 ## 1. 무료 호스팅 배포 3단계
 
-현재 `index.html`, `robots.txt`, `sitemap.xml`의 canonical·OG·JSON-LD·sitemap 주소는 Cloudflare Workers 배포 주소인 `https://salary2027.krcalc.workers.dev/`로 설정되어 있습니다. 다른 호스팅이나 커스텀 도메인으로 옮길 때는 세 파일의 이 주소를 새 도메인으로 모두 바꾸세요.
+현재 `index.html`, `guide.html`, `about.html`, `privacy.html`, `contact.html`, `robots.txt`, `sitemap.xml`의 canonical·OG·JSON-LD·sitemap 주소는 Cloudflare Workers 배포 주소인 `https://salary2027.krcalc.workers.dev/`로 설정되어 있습니다. 다른 호스팅이나 커스텀 도메인으로 옮길 때는 이 파일들의 주소를 새 도메인으로 모두 바꾸세요.
 
 ### Cloudflare Workers (현재 배포)
-1. GitHub 저장소 `Eric00-art/Test_1`의 `main` 브랜치가 Cloudflare Workers & Pages의 Worker **`salary2027`**(계정 workers.dev 서브도메인 `krcalc.workers.dev`)에 Workers Builds로 연결되어 있습니다. 배포 명령 `npx wrangler deploy`(빌드 명령 없음, 루트 `.`, 정적 자산 전용)입니다.
+1. GitHub 저장소 `Test_1`의 `main` 브랜치가 Cloudflare Workers & Pages의 Worker **`salary2027`**(계정 workers.dev 서브도메인 `krcalc.workers.dev`)에 Workers Builds로 연결되어 있습니다. 배포 명령 `npx wrangler deploy`(빌드 명령 없음, 루트 `.`, 정적 자산 전용)입니다.
 2. `main`에 푸시하면 자동으로 빌드·배포되어 `https://salary2027.krcalc.workers.dev/` 에 반영됩니다.
 3. 계정의 workers.dev 서브도메인은 Workers & Pages → Account details → Subdomain에서 바꿀 수 있습니다. 서브도메인을 바꾸면 모든 workers.dev 주소가 함께 바뀌므로 세 파일의 주소도 같이 고치세요.
 
@@ -75,7 +79,8 @@ salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 → Cloudflare Workers "sal
 
 **승인 팁**
 - 승인 신청 전에는 `SHOW_AD_PLACEHOLDERS = false`로 두세요. "광고 영역 미리보기" 배지가 보이는 상태로 신청하면 "콘텐츠가 아닌 광고 자리"로 오해받기 쉽습니다.
-- 애드센스는 **개인정보처리방침·문의 페이지**가 있는 사이트를 선호합니다. 푸터에 간단한 `privacy.html`, `contact.html`을 추가하거나(동일 폴더에 정적 파일 2개), 최소한 푸터 링크를 걸어 두면 통과율이 올라갑니다.
+- 이 저장소에는 **`privacy.html`(개인정보처리방침), `about.html`(사이트 소개·계산 기준), `contact.html`(문의), `guide.html`(세금·절세 가이드)**가 이미 포함되어 있고, `index.html` 푸터와 가이드 안내 섹션에서 모두 연결됩니다.
+- **승인 신청 전에 `contact.html`·`privacy.html`의 문의 이메일 플레이스홀더 `contact@example.com`(그리고 `contact.html`의 구글 폼 링크 자리)을 실제 공개용 이메일 또는 구글 폼 링크로 교체하세요.** (`contact@example.com` 검색)
 - 트래픽이 0인 새 도메인은 거절될 수 있습니다. 검색 등록·색인 후 2~4주 방문자가 쌓인 뒤 신청하는 것이 안전합니다. 거절 사유가 "가치가 낮은 콘텐츠"라면 FAQ를 실제 질문 기준으로 2~3개 보강하세요.
 
 ---
