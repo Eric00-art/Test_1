@@ -82,7 +82,7 @@ salary-calc-2027-deploy/  (GitHub 저장소 Test_1 → Cloudflare Workers "salar
 **승인 팁**
 - 승인 신청 전에는 `SHOW_AD_PLACEHOLDERS = false`로 두세요. "광고 영역 미리보기" 배지가 보이는 상태로 신청하면 "콘텐츠가 아닌 광고 자리"로 오해받기 쉽습니다.
 - 이 저장소에는 **`privacy.html`(개인정보처리방침), `about.html`(사이트 소개·계산 기준), `contact.html`(문의), `guide.html`(세금·절세 가이드)**가 이미 포함되어 있고, `index.html` 푸터와 가이드 안내 섹션에서 모두 연결됩니다.
-- **승인 신청 전에 `contact.html`·`privacy.html`의 문의 이메일 플레이스홀더 `contact@example.com`(그리고 `contact.html`의 구글 폼 링크 자리)을 실제 공개용 이메일 또는 구글 폼 링크로 교체하세요.** (`contact@example.com` 검색)
+- 문의 창구는 구글 폼(`https://docs.google.com/forms/d/e/1FAIpQLSeVKTJ0Toxh_OGLKiWPZYSPu5QyQ_KDLjIx_e9ns1TO6C7dkA/viewform`)으로 연결되어 있습니다. 폼을 바꾸면 `contact.html`·`privacy.html`의 링크를 함께 고치세요.
 - 트래픽이 0인 새 도메인은 거절될 수 있습니다. 검색 등록·색인 후 2~4주 방문자가 쌓인 뒤 신청하는 것이 안전합니다. 거절 사유가 "가치가 낮은 콘텐츠"라면 FAQ를 실제 질문 기준으로 2~3개 보강하세요.
 
 ---
