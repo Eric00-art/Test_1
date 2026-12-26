@@ -3,7 +3,7 @@
 빌드 도구 없이 **`index.html` 한 파일**로 동작하는 정적 웹앱입니다. 모든 CSS/JS가 인라인이라 파일만 올리면 바로 서비스됩니다.
 
 ```
-salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 — https://eric00-art.github.io/Test_1/)
+salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 → Cloudflare Workers "salary2027" — https://salary2027.krcalc.workers.dev/)
 ├── index.html      # 계산기 본체 (연봉·성과급·연봉별 한눈표·FAQ·요율 근거·광고/제휴 자리)
 ├── robots.txt
 ├── sitemap.xml
@@ -17,7 +17,12 @@ salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 — https://eric00-art.gith
 
 ## 1. 무료 호스팅 배포 3단계
 
-현재 `index.html`, `robots.txt`, `sitemap.xml`의 canonical·OG·JSON-LD·sitemap 주소는 GitHub Pages 배포 주소인 `https://eric00-art.github.io/Test_1/`로 설정되어 있습니다. 다른 호스팅이나 커스텀 도메인으로 옮길 때는 세 파일의 이 주소를 새 도메인으로 모두 바꾸세요.
+현재 `index.html`, `robots.txt`, `sitemap.xml`의 canonical·OG·JSON-LD·sitemap 주소는 Cloudflare Workers 배포 주소인 `https://salary2027.krcalc.workers.dev/`로 설정되어 있습니다. 다른 호스팅이나 커스텀 도메인으로 옮길 때는 세 파일의 이 주소를 새 도메인으로 모두 바꾸세요.
+
+### Cloudflare Workers (현재 배포)
+1. GitHub 저장소 `Eric00-art/Test_1`의 `main` 브랜치가 Cloudflare Workers & Pages의 Worker **`salary2027`**(계정 workers.dev 서브도메인 `krcalc.workers.dev`)에 Workers Builds로 연결되어 있습니다. 배포 명령 `npx wrangler deploy`(빌드 명령 없음, 루트 `.`, 정적 자산 전용)입니다.
+2. `main`에 푸시하면 자동으로 빌드·배포되어 `https://salary2027.krcalc.workers.dev/` 에 반영됩니다.
+3. 계정의 workers.dev 서브도메인은 Workers & Pages → Account details → Subdomain에서 바꿀 수 있습니다. 서브도메인을 바꾸면 모든 workers.dev 주소가 함께 바뀌므로 세 파일의 주소도 같이 고치세요.
 
 ### Cloudflare Pages (추천 — 무료·빠름·커스텀 도메인 무료)
 1. Cloudflare 대시보드 → **Workers & Pages → Create → Pages**에서 `Direct Upload`(폴더 통째 업로드) 또는 `Connect to Git`을 선택합니다.
@@ -27,7 +32,7 @@ salary-calc-2027-deploy/  (GitHub: Eric00-art/Test_1 — https://eric00-art.gith
 ### GitHub Pages
 1. GitHub에서 새 저장소(예: `Test_1`)를 만들고 `index.html`, `robots.txt`, `sitemap.xml`을 저장소 루트에 업로드합니다.
 2. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save**.
-3. `https://eric00-art.github.io/Test_1/` 로 열립니다. 하위 경로(`/Test_1/`) 배포에 맞춰 canonical·og:url·JSON-LD·sitemap 주소가 이미 `https://eric00-art.github.io/Test_1/`로 설정되어 있습니다. (앱 내부 링크는 상대 경로·해시만 쓰므로 그대로 동작)
+3. `https://<사용자>.github.io/<저장소>/` 주소로 열립니다. 이 저장소는 현재 Cloudflare Workers(`https://salary2027.krcalc.workers.dev/`)로 배포 중이며, canonical·og:url·JSON-LD·sitemap 주소도 그 주소로 설정되어 있습니다. GitHub Pages로 옮길 때는 세 파일의 주소를 해당 주소로 모두 바꾸세요. (앱 내부 링크는 상대 경로·해시만 쓰므로 그대로 동작)
 
 ### Vercel
 1. Vercel 대시보드 → **Add New… → Project → Import Git Repository**(또는 Deploy without Git으로 폴더 끌어다 놓기).

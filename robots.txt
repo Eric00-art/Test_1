@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eric00-art.github.io/Test_1/sitemap.xml
+Sitemap: https://salary2027.krcalc.workers.dev/sitemap.xml
