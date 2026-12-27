@@ -4,7 +4,7 @@
 
 ```
 salary-calc-2027-deploy/  (GitHub 저장소 Test_1 → Cloudflare Workers "salary2027" — https://salary2027.krcalc.workers.dev/)
-├── index.html      # 계산기 본체 (연봉·성과급·연봉별 한눈표·FAQ·요율 근거·가이드 안내·광고/제휴 자리)
+├── index.html      # 계산기 본체 (연봉·성과급·연봉별 한눈표·FAQ·요율 근거·가이드 안내)
 ├── guide.html      # 2027 연봉·성과급·연말정산 실무 가이드
 ├── about.html      # 사이트 소개 및 계산 기준(요율과 출처)
 ├── privacy.html    # 개인정보처리방침
@@ -75,26 +75,24 @@ salary-calc-2027-deploy/  (GitHub 저장소 Test_1 → Cloudflare Workers "salar
    ```
    google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
    ```
-4. 승인 후 광고 자리 활성화:
-   - `app-config` 스크립트의 `SHOW_AD_PLACEHOLDERS = true` → **`false`** 로 변경 (미리보기 박스가 사라집니다)
-   - 각 `ad-slot` 안의 **주석 처리된 `<ins class="adsbygoogle">` + `<script>`** 주석을 풀고 `data-ad-client`(ca-pub-…), `data-ad-slot`(광고 단위 ID)을 실제 값으로 교체 — 자리는 상단/본문 중간/하단 3곳입니다.
+4. 승인 후 광고 코드 삽입:
+   - 사이트에는 광고 자리 미리보기·플레이스홀더 문구가 없다(승인 전 화면 정리를 위해 제거). 광고를 붙이려면 `<head>`에 위 AdSense 스크립트를 풀어 넣고, 원하는 위치(상단 소개 아래 · 월 공제 내역 아래 · 면책 안내 위)에 `<ins class="adsbygoogle">` 광고 단위를 추가한다. `data-ad-client`(ca-pub-…), `data-ad-slot`(광고 단위 ID)은 본인 값으로 넣는다.
 
 **승인 팁**
-- 승인 신청 전에는 `SHOW_AD_PLACEHOLDERS = false`로 두세요. "광고 영역 미리보기" 배지가 보이는 상태로 신청하면 "콘텐츠가 아닌 광고 자리"로 오해받기 쉽습니다.
+- 승인 신청 전에는 광고 코드를 넣지 마세요. "콘텐츠가 아닌 광고 자리"로 오해받기 쉽습니다.
 - 이 저장소에는 **`privacy.html`(개인정보처리방침), `about.html`(사이트 소개·계산 기준), `contact.html`(문의), `guide.html`(세금·절세 가이드)**가 이미 포함되어 있고, `index.html` 푸터와 가이드 안내 섹션에서 모두 연결됩니다.
 - 문의 창구는 구글 폼(`https://docs.google.com/forms/d/e/1FAIpQLSeVKTJ0Toxh_OGLKiWPZYSPu5QyQ_KDLjIx_e9ns1TO6C7dkA/viewform`)으로 연결되어 있습니다. 폼을 바꾸면 `contact.html`·`privacy.html`의 링크를 함께 고치세요.
 - 트래픽이 0인 새 도메인은 거절될 수 있습니다. 검색 등록·색인 후 2~4주 방문자가 쌓인 뒤 신청하는 것이 안전합니다. 거절 사유가 "가치가 낮은 콘텐츠"라면 FAQ를 실제 질문 기준으로 2~3개 보강하세요.
 
 ---
 
-## 4. 제휴 링크 교체
+## 4. 제휴 링크 (현재 없음)
 
-`index.html`에서 `data-affiliate-url`을 검색하면 **2개**가 나옵니다(연금저축·IRP 세액공제 / 직장인 카드·CMA·예금).
+미완성 제휴 링크 카드(가짜 URL·`href="#"`)는 사용자 화면과 HTML에서 모두 제거했습니다. 실제 제휴가 준비되면 연봉 탭의 결과 카드 아래에 카드 섹션을 새로 추가하고:
 
-1. 각 `<a class="aff-card" href="#" data-affiliate-url="https://YOUR-AFFILIATE-LINK.example/...">`의 `href="#"`을 **실제 제휴 URL**로 바꿉니다.
-2. `rel="sponsored nofollow noopener"`와 `target="_blank"`는 그대로 두세요(광고 링크 표시·보안).
-3. 상단의 `제휴(광고) 링크 자리 · 실제 URL로 교체 필요` 배지를 지우고, 하단 `.aff-note` 문구도 실제 고지(예: "이 포스팅은 제휴를 통해 일정 수수료를 받을 수 있습니다")로 바꿉니다.
-4. 카드 문구는 `aff-kicker` / `strong` / `aff-desc`를 자유롭게 바꾸면 됩니다.
+1. 카드 링크의 `href`를 **실제 제휴 URL**로 넣고 `rel="sponsored nofollow noopener" target="_blank"`를 붙입니다.
+2. 섹션 안에 "제휴(광고)" 표시와 수수료 고지(예: "이 포스팅은 제휴를 통해 일정 수수료를 받을 수 있습니다")를 넣습니다.
+3. `privacy.html` 5장(제3자 링크 및 제휴 안내) 내용과 맞는지 확인합니다.
 
 > 어떤 제휴를 붙일지: 연금저축·IRP는 증권사·은행 제휴 프로그램(예: 토스·미래에셋·삼성 등), 카드·CMA는 카드사 제휴나 쿠팡파트너스·링크프라이스 같은 어필리에이트 네트워크를 쓰면 됩니다.
 
@@ -140,7 +138,7 @@ pip install quickjs esprima
 python3 verify.py
 ```
 
-검사 항목: ① 인라인 JS 3개(설정·엔진·UI) 문법 ② JSON-LD(WebApplication·FAQPage)와 화면 FAQ 일치 ③ 3,500만/5,000만/8,000만/1억/1억 2,000만 + 성과급(1억+2,000만 등) 계산, NaN/Infinity·합계 불일치, 독립 Python 구현과 교차 검증 ④ 한눈표 ↔ 메인 계산 100% 일치 ⑤ 경계값(0원, 5억, 비과세 초과, 자녀 수 초과 등) ⑥ SEO 메타·광고 자리 3개·제휴 링크 2개 ⑦ robots.txt·sitemap.xml·README 문구 ⑧ FAQ 예시 숫자와 실제 계산값 대조.
+검사 항목: ① 인라인 JS 3개(설정·엔진·UI) 문법 ② JSON-LD(WebApplication·FAQPage)와 화면 FAQ 일치 ③ 3,500만/5,000만/8,000만/1억/1억 2,000만 + 성과급(1억+2,000만 등) 계산, NaN/Infinity·합계 불일치, 독립 Python 구현과 교차 검증 ④ 한눈표 ↔ 메인 계산 100% 일치 ⑤ 경계값(0원, 5억, 비과세 초과, 자녀 수 초과 등) ⑥ SEO 메타·robots.txt·sitemap.xml·README 문구 ⑦ FAQ 예시 숫자와 실제 계산값 대조. (`verify.py`는 10억 확장 이전 원본용이며, 광고·제휴 자리 존재 검사는 현재 배포본과 맞지 않습니다.)
 
 ---
 
